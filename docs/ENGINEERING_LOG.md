@@ -14,8 +14,8 @@ Newest first. One entry per stage or significant change.
 - Test runner `scripts/db-test.sh` with a Supabase stand-in that reproduces Supabase's default grants, plus four SQL test files.
 - ADRs 0001–0005, roadmap, open issues, tech debt.
 
-**Verified.** 90 assertions pass on PostgreSQL 16.13 (throwaway cluster). They cover handle rules, onboarding RPCs, public vs owner visibility of suspended profiles, cross-user and cross-business isolation, column protection (no self-verification, no handle or kind changes), role differences (owner, admin, editor, removed), kind pinning, one-owner rule, audit entries, and account-deletion behaviour.
+**Verified.** 90 assertions pass on PostgreSQL 16.15 (throwaway cluster). They cover handle rules, onboarding RPCs, public vs owner visibility of suspended profiles, cross-user and cross-business isolation, column protection (no self-verification, no handle or kind changes), role differences (owner, admin, editor, removed), kind pinning, one-owner rule, audit entries, and account-deletion behaviour.
 
 **Not yet verified.** Running the migrations on a real Supabase project (`supabase db push`). This needs a project and access, which come in Stage 1b.
 
-**Environment limits this session.** Package installs were blocked, so no Next.js code was written: it could not have been built or tested. GitHub push access was not granted, so the work was delivered as a commit plus patch.
+**Environment limits this session.** Package installs were blocked, so no Next.js code was written: it could not have been built or tested. Delivered as branch `stage-1a/identity-profiles-schema` with a pull request.

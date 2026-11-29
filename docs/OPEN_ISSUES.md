@@ -10,4 +10,7 @@ Questions that block or shape upcoming work. Close each one with a dated decisio
 | 4 | **Account deletion flow.** Deleting an account that belongs to a business is blocked by design (FK restrict). The flow must transfer ownership or close the business first, and handle personal data deletion under NDPA. | Before pilot | Engineering |
 | 5 | **Minimum age** (PRD Q7). Affects sign-up and terms. | Stage 1b | Founder |
 | 6 | **Google sign-in and phone OTP provider** (PRD Q3). Phone OTP needs an SMS provider with good Nigerian delivery (Termii, Twilio or similar). Cost and deliverability decide. | Stage 1b | Founder + engineering |
-| 7 | **GitHub access for Claude.** Install the Claude GitHub App on `Said-Musa-Umar/Zusaid-Tech` so changes arrive as branches and pull requests. | Now | Founder |
+
+## Closed
+
+- 2026-11-29: GitHub access for Claude on `Said-Musa-Umar/Zusaid-Tech` is working (branches and pull requests).
