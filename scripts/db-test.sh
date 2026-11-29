@@ -66,4 +66,18 @@ for f in "$TESTS_DIR"/[0-9][0-9][0-9]_*.sql; do
   grep 'NOTICE:  ok - ' <<<"$out" | sed 's/^.*NOTICE:  /   /'
 done
 
+# Shared handle fixture: proves the TypeScript mirror and the database agree.
+if command -v node >/dev/null 2>&1; then
+  echo "→ handle fixture (shared with packages/domain)"
+  out="$(node "$ROOT/scripts/gen-handle-fixture-sql.mjs" | psql "${PSQL_OPTS[@]}" "$DATABASE_URL" 2>&1)" \
+    || { echo "$out" >&2; echo "✗ handle fixture failed" >&2; exit 1; }
+  n="$(grep -c 'NOTICE:  ok - ' <<<"$out" || true)"
+  passed=$((passed + n))
+  echo "   ok - $n fixture cases agree"
+elif [[ "${CI:-}" == "true" ]]; then
+  echo "✗ node is required in CI to run the shared handle fixture" >&2; exit 1
+else
+  echo "! node not found: skipped the shared handle fixture" >&2
+fi
+
 echo "✓ all database tests passed ($passed assertions)"

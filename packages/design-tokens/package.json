@@ -1,0 +1,11 @@
+{
+  "name": "@zusaid/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zusaid colour, type, space, radius, elevation and motion tokens",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./tokens.css"
+  }
+}
