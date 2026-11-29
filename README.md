@@ -10,7 +10,7 @@ The product requirements live in the Zusaid PRD (15 Nov 2026). This repository h
 |---|---|---|
 | 0 | Repository foundation, architecture decision records, engineering log | Done |
 | 1a | Identity and profiles database: personal and business profiles, memberships, row-level security, onboarding RPCs | Done, 90 DB assertions passing |
-| 1b | Web app shell: Next.js, design system, Supabase Auth (email, phone, Google) | Next |
+| 1b | Web app shell: Next.js, design system, Supabase Auth (email, phone, Google) | Foundations done (CI, design tokens, domain package). App blocked on package installs |
 | 1c | Onboarding, profile pages, profile switcher | Planned |
 
 The full plan is in [docs/ROADMAP.md](docs/ROADMAP.md). What changed and why is in [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md).
@@ -26,6 +26,9 @@ The reasoning is in [docs/adr/](docs/adr).
 ## Repository layout
 
 ```
+packages/
+  domain/          Shared rules (handles, error keys) mirrored from the DB, with drift tests
+  design-tokens/   Colour, type, space, motion tokens → tokens.css
 supabase/
   migrations/      Ordered SQL migrations (the source of truth for the schema)
   tests/           SQL test suite (identity switching + assertions)
@@ -37,6 +40,16 @@ docs/
   ROADMAP.md       Stages and their exit criteria
   ENGINEERING_LOG.md, OPEN_ISSUES.md, TECH_DEBT.md
 ```
+
+## Running the tests
+
+```bash
+npm run test:packages   # unit tests (Node 22.18+, no install needed)
+npm run typecheck       # needs TypeScript 7 (tsc) on PATH
+npm run test:db         # migrations + SQL tests
+```
+
+CI runs all three on every pull request.
 
 ## Running the database tests
 

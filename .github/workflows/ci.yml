@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  packages:
+    name: Packages (typecheck + unit tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Typecheck
+        run: npx --yes -p typescript@7.0.2 tsc -p packages/domain && npx --yes -p typescript@7.0.2 tsc -p packages/design-tokens
+      - name: Unit tests
+        run: npm run test:packages
+
+  database:
+    name: Database (migrations + RLS tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run migrations and SQL tests on a throwaway PostgreSQL 16
+        env:
+          PG_BIN: /usr/lib/postgresql/16/bin
+        run: scripts/db-test.sh

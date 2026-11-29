@@ -2,6 +2,23 @@
 
 Newest first. One entry per stage or significant change.
 
+## 2026-11-29: Stage 1b foundations (no-install parts)
+
+Package installs were still blocked, so the Next.js app itself was not started. Everything below runs on Node 22 and Postgres alone, with no dependencies.
+
+**Built.**
+- **Migration 0003, `rpc_input_errors`.** Onboarding RPCs now turn every check-constraint failure into a stable key (`display_name_invalid`, `country_code_invalid`, `city_invalid`, `bio_invalid`, `headline_invalid`, `description_invalid`, `currency_invalid`, fallback `input_invalid`). The mapping uses the structured `CONSTRAINT_NAME` and `COLUMN_NAME` diagnostics, never message text. Behaviour is otherwise unchanged.
+- **`packages/domain`.** Handle rules mirrored from the database for instant form feedback, plus error key → user copy (`toUserFacingError`), which never passes raw database text through.
+- **`packages/design-tokens`.** Colour (light and dark), type scale, 4px spacing, radii, shadows, motion (with reduced-motion support), breakpoints and z-index, generated into `tokens.css`. Brand anchors were sampled from the official logo file: ink `#03181B`, lime `#DDF773`.
+- **CI (`.github/workflows/ci.yml`).** Typecheck, unit tests, and migrations plus SQL tests on a throwaway Postgres 16, on every pull request and on pushes to main.
+
+**Drift guards.** These tests fail if the TypeScript and SQL rules ever disagree:
+- One handle fixture (25 cases) runs through both the TypeScript rules and `private.handle_problem`.
+- The reserved-handle list in TypeScript is compared with the migration seed.
+- The set of error keys in TypeScript is compared with every key the migrations can raise. This guard caught a parser bug in its own first run.
+
+**Verified.** 129 database assertions and 19 package tests pass. `tsc` (strict, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`) reports no errors. Contrast: body text ≥ 7:1, secondary text and links ≥ 4.5:1, control outlines and focus rings ≥ 3:1, in both themes.
+
 ## 2026-11-29: Stage 0 and Stage 1a
 
 **Inspected first.** The repository held one placeholder file (`Zusaid Tech`, 1 byte, Feb 2026) and no code. The marketing site zusaid.com is built on Lovable and is not in this repository. Nothing existing was overwritten.
