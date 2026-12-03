@@ -2,6 +2,10 @@
 
 Newest first. One entry per stage or significant change.
 
+## 2026-12-03: Launch decisions applied
+
+PRs #1 and #2 merged to main (CI green). Founder decisions: Kano pilot, four launch sectors, 18+, email + Google sign-in only. Migration 0004 seeds the sector taxonomy (4 sectors, 17 sub-categories) with tests. Still blocked: package installs (Next.js app) and a Supabase project (no Supabase connector is connected to this chat).
+
 ## 2026-11-29: Stage 1b foundations (no-install parts)
 
 Package installs were still blocked, so the Next.js app itself was not started. Everything below runs on Node 22 and Postgres alone, with no dependencies.
