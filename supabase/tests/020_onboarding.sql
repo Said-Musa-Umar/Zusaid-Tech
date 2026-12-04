@@ -12,7 +12,7 @@ declare
   v_retired uuid;
 begin
   -- Arrange: one active and one inactive category (staff-managed reference data).
-  insert into public.categories (slug, name) values ('food-and-drink', 'Food & Drink') returning id into v_cat;
+  insert into public.categories (slug, name) values ('test-food-drink', 'Test Food') returning id into v_cat;
   insert into public.categories (slug, name, is_active) values ('retired-category', 'Retired', false) returning id into v_retired;
 
   -- Personal onboarding ---------------------------------------------------------
