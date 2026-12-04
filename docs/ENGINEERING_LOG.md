@@ -2,6 +2,10 @@
 
 Newest first. One entry per stage or significant change.
 
+## 2026-12-04: Staging environment
+
+The only existing Supabase project was an uninitialised default (unreachable since August), so it was left alone. With founder approval, `zusaid-staging` was created (eu-west-1, Postgres 17) and the four migrations applied. Verified: 5 tables with RLS, 21 categories, security advisor shows only the four intentional RPC warnings. Details in docs/ENVIRONMENTS.md.
+
 ## 2026-12-03: Launch decisions applied
 
 PRs #1 and #2 merged to main (CI green). Founder decisions: Kano pilot, four launch sectors, 18+, email + Google sign-in only. Migration 0004 seeds the sector taxonomy (4 sectors, 17 sub-categories) with tests. Still blocked: package installs (Next.js app) and a Supabase project (no Supabase connector is connected to this chat).
