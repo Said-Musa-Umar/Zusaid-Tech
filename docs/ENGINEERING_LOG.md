@@ -2,6 +2,14 @@
 
 Newest first. One entry per stage or significant change.
 
+## 2026-12-08: Brand character package (`packages/mascot`)
+
+Founder asked for an original brand character usable in the product. Added Zu: ten poses as transparent WebP (256, 512, 960), a framework-free pose catalogue, a React component and stylesheet, and the Blender source that renders them. See `packages/mascot/README.md`.
+
+**Verified.** Package tests pass (all assets present and within weight budget). The component typechecked and rendered all ten poses at 390px and 1280px in Chromium from a scratch React 19 app, with no horizontal overflow.
+
+**Not done.** No screen uses it yet, because the Next.js app (Stage 1b) does not exist. zusaid.com was not changed.
+
 ## 2026-12-04: Staging environment
 
 The only existing Supabase project was an uninitialised default (unreachable since August), so it was left alone. With founder approval, `zusaid-staging` was created (eu-west-1, Postgres 17) and the four migrations applied. Verified: 5 tables with RLS, 21 categories, security advisor shows only the four intentional RPC warnings. Details in docs/ENVIRONMENTS.md.

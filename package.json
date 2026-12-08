@@ -13,7 +13,7 @@
     "test": "npm run test:packages && npm run test:db",
     "test:packages": "node --test \"packages/*/test/*.test.ts\"",
     "test:db": "scripts/db-test.sh",
-    "typecheck": "tsc -p packages/domain && tsc -p packages/design-tokens",
+    "typecheck": "tsc -p packages/domain && tsc -p packages/design-tokens && tsc -p packages/mascot",
     "tokens:build": "node packages/design-tokens/scripts/build-css.ts"
   }
 }
