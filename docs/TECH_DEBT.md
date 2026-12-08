@@ -14,3 +14,5 @@ Known, deliberate shortcuts. Each has a trigger for when it must be paid.
 | 8 | Test files and build scripts are not type-checked (only `src/` is). | `@types/node` could not be installed, so `node:*` imports would not resolve. Tests still run under Node's type stripping. | Stage 1b, once installs work: add `@types/node` and include `test/` and `scripts/`. |
 | 9 | No lockfile; CI fetches TypeScript with `npx -p typescript@7.0.2`. | There are no dependencies yet. | Stage 1b: pick the package manager (pnpm recommended), commit the lockfile, use `ci` installs. |
 | 10 | The brand typeface is not chosen; the system font stack renders. | Needs `next/font` (self-hosted) and a licence check. | Stage 1b. |
+
+- Mascot: `ZuMascot.tsx` is not typechecked in CI because the repository has no installed React yet. Add it when the web app arrives (Stage 1b).

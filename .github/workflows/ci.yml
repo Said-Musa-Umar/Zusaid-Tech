@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '22'
       - name: Typecheck
-        run: npx --yes -p typescript@7.0.2 tsc -p packages/domain && npx --yes -p typescript@7.0.2 tsc -p packages/design-tokens
+        run: npx --yes -p typescript@7.0.2 tsc -p packages/domain && npx --yes -p typescript@7.0.2 tsc -p packages/design-tokens && npx --yes -p typescript@7.0.2 tsc -p packages/mascot
       - name: Unit tests
         run: npm run test:packages
 

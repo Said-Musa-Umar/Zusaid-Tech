@@ -1,0 +1,14 @@
+{
+  "name": "@zusaid/mascot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zu, the Zusaid brand character: poses, assets and a React component",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/ZuMascot.tsx",
+    "./styles.css": "./src/zu-mascot.css",
+    "./assets/*": "./assets/*"
+  },
+  "peerDependencies": { "react": ">=18" }
+}

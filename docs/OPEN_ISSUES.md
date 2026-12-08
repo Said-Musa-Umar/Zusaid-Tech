@@ -14,3 +14,6 @@ Questions that block or shape upcoming work. Close each one with a dated decisio
 - 2026-11-29: GitHub access for Claude on `Said-Musa-Umar/Zusaid-Tech` is working (branches and pull requests).
 - 2026-12-03: Launch decisions: pilot city Kano; sectors Fashion & beauty, Food & catering, Tech & digital services, Agriculture & agro-processing (seeded in migration 0004); minimum age 18+; sign-in by email and Google only, phone/SMS deferred.
 - 2026-12-03: Supabase project `zusaid-staging` created and migrated (docs/ENVIRONMENTS.md).
+
+- Mascot: founder to approve the character and the name "Zu", and to run a trademark and look-alike check before merchandise or campaigns.
+- Brand colours differ: the character brief gives #0D2420 / #D6F086, the design tokens (sampled from the logo file) use #03181B / #DDF773. Founder to confirm which is canonical.
